@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>북극곰 카페 · Polar Bear Café</title>
+<meta name="description" content="얼음처럼 시원하고 포근한 북극곰 카페 — 갓 내린 커피와 달콤한 디저트가 있는 공간">
+<style>
+  :root{
+    --ice:#eaf6ff; --ice2:#d4ecff; --deep:#1b3b5f; --blue:#3a86c8;
+    --accent:#ff9a76; --cream:#fff9f0; --text:#2b3a4a; --soft:#6b7d8f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI','Malgun Gothic',sans-serif;color:var(--text);background:var(--cream);line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  a{text-decoration:none;color:inherit}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e6eef5}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--deep)}
+  .logo .bear{font-size:1.5rem}
+  .menu{display:flex;gap:28px;font-weight:600;color:var(--soft)}
+  .menu a:hover{color:var(--blue)}
+  .cta{background:var(--accent);color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;box-shadow:0 6px 18px rgba(255,154,118,.4)}
+  .cta:hover{transform:translateY(-2px)}
+  @media(max-width:680px){.menu{display:none}}
+
+  /* hero */
+  header{background:linear-gradient(160deg,var(--ice) 0%,var(--ice2) 60%,#bfe0fb 100%);padding:70px 0 90px;overflow:hidden;position:relative}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:20px;margin-bottom:18px;box-shadow:0 4px 12px rgba(58,134,200,.15)}
+  .hero h1{font-size:3rem;line-height:1.18;color:var(--deep);letter-spacing:-1px;margin-bottom:18px}
+  .hero h1 span{color:var(--blue)}
+  .hero p{font-size:1.12rem;color:var(--soft);max-width:440px;margin-bottom:30px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{background:var(--deep);color:#fff;padding:14px 28px;border-radius:30px;font-weight:700;box-shadow:0 8px 22px rgba(27,59,95,.3)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--deep);padding:14px 28px;border-radius:30px;font-weight:700;border:2px solid #cfe4f6}
+  .btn-ghost:hover{border-color:var(--blue)}
+
+  /* bear illustration */
+  .bear-stage{display:flex;justify-content:center;align-items:center}
+  .bear-svg{width:300px;max-width:100%;filter:drop-shadow(0 18px 30px rgba(27,59,95,.22));animation:float 4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .snow{position:absolute;color:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(-20px);opacity:0}10%{opacity:.9}100%{transform:translateY(120px);opacity:0}}
+  @media(max-width:780px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 30px}.btns{justify-content:center}.bear-svg{width:230px}}
+
+  /* sections */
+  section{padding:80px 0}
+  .sec-head{text-align:center;margin-bottom:50px}
+  .sec-head .kicker{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:.85rem;text-transform:uppercase}
+  .sec-head h2{font-size:2.1rem;color:var(--deep);margin-top:8px}
+  .sec-head p{color:var(--soft);margin-top:10px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:20px;padding:34px 26px;box-shadow:0 10px 30px rgba(27,59,95,.07);transition:.25s;text-align:center;border:1px solid #eef4f9}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(27,59,95,.13)}
+  .card .ico{font-size:2.6rem;margin-bottom:14px}
+  .card h3{color:var(--deep);font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--soft);font-size:.98rem}
+  @media(max-width:780px){.cards{grid-template-columns:1fr}}
+
+  /* menu */
+  .menu-sec{background:linear-gradient(180deg,#fff 0%,var(--ice) 100%)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;max-width:760px;margin:0 auto}
+  .item{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px;border-bottom:1px dashed #cfe0ee}
+  .item .name{font-weight:700;color:var(--deep)}
+  .item .name small{display:block;font-weight:500;color:var(--soft);font-size:.82rem;margin-top:2px}
+  .item .price{font-weight:800;color:var(--blue);white-space:nowrap}
+  @media(max-width:680px){.menu-grid{grid-template-columns:1fr;gap:0 0}}
+
+  /* about banner */
+  .about{background:var(--deep);color:#eaf6ff;border-radius:28px;padding:56px 44px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  .about .big{font-size:5rem}
+  .about h2{font-size:1.9rem;margin-bottom:14px;color:#fff}
+  .about p{color:#b9d4e8;max-width:560px}
+  @media(max-width:680px){.about{grid-template-columns:1fr;text-align:center;padding:40px 26px}}
+
+  /* footer */
+  footer{background:#142c47;color:#9fb8cd;padding:50px 0 36px;margin-top:10px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer h4{color:#fff;margin-bottom:10px}
+  footer p{font-size:.95rem}
+  .copy{text-align:center;margin-top:34px;padding-top:20px;border-top:1px solid #234263;font-size:.85rem;color:#6f8ba6}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="bear">🐻‍❄️</span> 북극곰 카페</a>
+    <div class="menu">
+      <a href="#features">특징</a>
+      <a href="#menu">메뉴</a>
+      <a href="#about">스토리</a>
+      <a href="#visit">오시는 길</a>
+    </div>
+    <a href="#visit" class="cta">방문 예약</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="tag">❄️ 사계절 시원한 아지트</span>
+      <h1>북극곰과 함께하는<br><span>가장 포근한</span> 한 잔</h1>
+      <p>얼음처럼 맑은 공기, 갓 볶은 원두의 향. 우리의 마스코트 <b>코코(Coco)</b>가 당신을 기다립니다.</p>
+      <div class="btns">
+        <a href="#menu" class="btn-primary">메뉴 보기</a>
+        <a href="#visit" class="btn-ghost">오시는 길</a>
+      </div>
+    </div>
+    <div class="bear-stage">
+      <!-- Polar bear mascot -->
+      <svg class="bear-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-label="북극곰 마스코트 코코">
+        <ellipse cx="120" cy="210" rx="70" ry="14" fill="#3a86c8" opacity=".18"/>
+        <!-- ears -->
+        <circle cx="78" cy="70" r="22" fill="#fff"/><circle cx="162" cy="70" r="22" fill="#fff"/>
+        <circle cx="78" cy="70" r="10" fill="#dceefb"/><circle cx="162" cy="70" r="10" fill="#dceefb"/>
+        <!-- body -->
+        <ellipse cx="120" cy="165" rx="58" ry="52" fill="#fff"/>
+        <ellipse cx="120" cy="172" rx="34" ry="34" fill="#eef7ff"/>
+        <!-- scarf -->
+        <path d="M70 138 Q120 162 170 138 L168 158 Q120 180 72 158 Z" fill="#ff9a76"/>
+        <path d="M150 150 L172 196 L150 190 L150 150 Z" fill="#ff8662"/>
+        <!-- head -->
+        <circle cx="120" cy="96" r="56" fill="#fff"/>
+        <ellipse cx="120" cy="118" rx="30" ry="24" fill="#f3faff"/>
+        <!-- eyes -->
+        <circle cx="100" cy="90" r="6.5" fill="#1b3b5f"/><circle cx="140" cy="90" r="6.5" fill="#1b3b5f"/>
+        <circle cx="102" cy="88" r="2" fill="#fff"/><circle cx="142" cy="88" r="2" fill="#fff"/>
+        <!-- cheeks -->
+        <circle cx="90" cy="106" r="7" fill="#ffd3c2" opacity=".8"/><circle cx="150" cy="106" r="7" fill="#ffd3c2" opacity=".8"/>
+        <!-- nose + mouth -->
+        <ellipse cx="120" cy="108" rx="8" ry="6" fill="#1b3b5f"/>
+        <path d="M120 114 Q120 124 110 124 M120 114 Q120 124 130 124" stroke="#1b3b5f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- coffee cup -->
+        <rect x="150" y="150" width="34" height="30" rx="5" fill="#ff9a76"/>
+        <path d="M184 156 q12 2 0 16" stroke="#ff9a76" stroke-width="5" fill="none"/>
+        <path d="M160 144 q4 -8 0 -14 M170 144 q4 -8 0 -14" stroke="#cfe4f6" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why Polar Bear</div>
+      <h2>왜 북극곰 카페일까요?</h2>
+      <p>차가운 도시 속, 가장 따뜻한 휴식을 드립니다.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico">☕</div><h3>스페셜티 원두</h3><p>매일 소량 로스팅한 신선한 싱글 오리진 원두만 사용합니다.</p></div>
+      <div class="card"><div class="ico">🧊</div><h3>빙하수 콜드브루</h3><p>18시간 저온 추출로 깔끔하고 부드러운 풍미를 담았어요.</p></div>
+      <div class="card"><div class="ico">🐻‍❄️</div><h3>코코의 디저트</h3><p>마스코트 코코를 닮은 수제 디저트가 매주 새롭게 찾아옵니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Menu</div>
+      <h2>대표 메뉴</h2>
+      <p>북극곰이 사랑하는 시그니처 라인업</p>
+    </div>
+    <div class="menu-grid">
+      <div class="item"><div class="name">아이스버그 라떼<small>달콤한 바닐라 크림 위 얼음 한 조각</small></div><div class="price">6,000원</div></div>
+      <div class="item"><div class="name">빙하 콜드브루<small>18시간 저온 추출 시그니처</small></div><div class="price">5,500원</div></div>
+      <div class="item"><div class="name">코코 핫초코<small>벨기에 다크초콜릿 + 마시멜로</small></div><div class="price">6,500원</div></div>
+      <div class="item"><div class="name">스노우 크로플<small>눈처럼 쌓인 슈가파우더</small></div><div class="price">5,000원</div></div>
+      <div class="item"><div class="name">북극곰 마카롱<small>곰 얼굴 수제 마카롱 (2개)</small></div><div class="price">5,800원</div></div>
+      <div class="item"><div class="name">오로라 에이드<small>블루레몬 + 자몽의 빛깔</small></div><div class="price">6,200원</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="big">🐻‍❄️</div>
+      <div>
+        <div class="kicker" style="color:#ff9a76">Our Story</div>
+        <h2>마스코트 '코코'를 소개합니다</h2>
+        <p>코코는 따뜻한 커피 한 잔을 찾아 북극에서 도시로 내려온 호기심 많은 북극곰이에요. 차가운 곳에서 왔지만 누구보다 마음이 따뜻하죠. 북극곰 카페는 코코처럼 바쁜 일상 속에서도 잠시 쉬어갈 수 있는 포근한 아지트가 되고 싶습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>🐻‍❄️ 북극곰 카페</h4>
+        <p>가장 시원하고 포근한 한 잔의 휴식</p>
+      </div>
+      <div>
+        <h4>오시는 길</h4>
+        <p>서울특별시 빙하구 코코로 1, 1층<br>매일 10:00 – 22:00 (연중무휴)</p>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <p>📞 02-1234-5678<br>📷 @polarbear.cafe</p>
+      </div>
+    </div>
+    <div class="copy">© 2026 북극곰 카페 (Polar Bear Café). Made with ❄️ &amp; ☕</div>
+  </div>
+</footer>
+
+<script>
+  // gentle snowfall
+  const header = document.querySelector('header');
+  for(let i=0;i<18;i++){
+    const s=document.createElement('div');
+    s.className='snow';s.textContent='❄';
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(8+Math.random()*14)+'px';
+    s.style.animationDuration=(4+Math.random()*5)+'s';
+    s.style.animationDelay=(Math.random()*5)+'s';
+    s.style.top='0';
+    header.appendChild(s);
+  }
+</script>
+</body>
+</html>
